@@ -9,7 +9,7 @@ namespace GerenciamentoFarmacia
 {
     internal class Verificador
     {
-        public static bool ValidarFormatoEAN13(string codigo)   
+        public static bool ValidarFormatoEAN13(string codigo)
         {
             if (string.IsNullOrWhiteSpace(codigo) || codigo.Length != 13)
                 return false;
