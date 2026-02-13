@@ -6,19 +6,31 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 
-namespace GerenciamentoFarmacia
+namespace PharmacyManagement
 {
     public abstract class Medication
     {
-        public string Name { get; set; }
-        public string Barcode { get; set; }
-        public string Manufacturer { get; set; }
-        public DateOnly ExpirationDate { get; set; }
-        public int Id { get; set; }
-        public int InventoryCount { get; set; }
-
+        public string Name { get; private set; }
+        public string Barcode { get; private set; }
+        public string Manufacturer { get; private set; }
+        public DateOnly ExpirationDate { get; private set; }
+        public int Id { get; private set; }
+        public int InventoryCount { get; private set; }
         public Medication(string name, string barcode, string manufacturer, DateOnly expirationDate, int id, int inventoryCount)
         {
+            ArgumentException.ThrowIfNullOrEmpty(name);
+            if (!BarcodeValidator.IsValidEan13(barcode))
+            {
+                throw new ArgumentException("Invalid EAN-13 barcode format.).", nameof(barcode));
+            }
+            ArgumentException.ThrowIfNullOrEmpty(manufacturer);
+
+            DateOnly minimumDate = DateOnly.FromDateTime(DateTime.Now);
+            ArgumentOutOfRangeException.ThrowIfLessThan(expirationDate, minimumDate, nameof(expirationDate));
+
+            ArgumentOutOfRangeException.ThrowIfNegative(id);
+            ArgumentOutOfRangeException.ThrowIfNegative(inventoryCount);
+
             Name = name;
             Barcode = barcode;
             Manufacturer = manufacturer;
@@ -28,6 +40,21 @@ namespace GerenciamentoFarmacia
         }
         public abstract decimal CalculateSalePrice();
         public abstract decimal CalculateManufacturingPrice();
+        public void SellFromInventory(int quantity)
+        {
+            if (quantity <= 0)
+                throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
+            if (quantity > InventoryCount)
+                throw new ArgumentOutOfRangeException(nameof(quantity), $"Insufficient inventory. Current stock: {InventoryCount}");
+            InventoryCount -= quantity;
+        }
+        public void Restock(int quantity)
+        {
+            if (quantity <= 0)
+                throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity must be greater than zero.");
+            InventoryCount += quantity;
+        }
+
         public virtual void ShowDetails()
         {
             Console.WriteLine($"Preço de venda: {CalculateSalePrice().ToString("C2")}");

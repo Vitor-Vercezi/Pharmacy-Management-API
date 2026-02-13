@@ -5,20 +5,27 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 
-namespace GerenciamentoFarmacia
+namespace PharmacyManagement
 {
     public class ReferenceMedication : Medication
     {
-        public string OriginalBrand { get; set; }
-        public string Patent { get; set; }
-        public decimal FactoryPrice { get; set; }
-        public decimal ImportCost { get; set; }
-        public decimal AdditionalTax { get; set; }
-        public bool RequiresPrescription { get; set; }
+        public string OriginalBrand { get; private set; }
+        public string Patent { get; private set; }
+        public decimal FactoryPrice { get; private set; }
+        public decimal ImportCost { get; private set; }
+        public decimal AdditionalTax { get; private set; }
+        public bool RequiresPrescription { get; private set; }
 
         public ReferenceMedication(string originalBrand, string patent, decimal factoryPrice, decimal importCost, decimal additionalTax, bool requirePrescription, string name, string barcode, string manufacturer, DateOnly expirationDate, int id, int inventoryCount)
         : base(name, barcode, manufacturer, expirationDate, id, inventoryCount)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(originalBrand, nameof(originalBrand));
+            ArgumentException.ThrowIfNullOrWhiteSpace(patent, nameof(patent));
+
+            ArgumentOutOfRangeException.ThrowIfNegative(factoryPrice, nameof(factoryPrice));
+            ArgumentOutOfRangeException.ThrowIfNegative(importCost, nameof(importCost));
+            ArgumentOutOfRangeException.ThrowIfNegative(additionalTax, nameof(additionalTax));
+
             OriginalBrand = originalBrand;
             Patent = patent;
             FactoryPrice = factoryPrice;
@@ -48,8 +55,8 @@ namespace GerenciamentoFarmacia
 
         public override void ShowDetails()
         {
-            Console.WriteLine("Tipo: Medicamento de Referencia");
-            base.ExibirDetalhes();
+            Console.WriteLine("Tipo: Medicamento de Referência");
+            base.ShowDetails();
             Console.WriteLine($"Marca Original: {OriginalBrand}");
             Console.WriteLine($"Patente: {Patent}");
             Console.WriteLine($"Exige Receita: {(RequiresPrescription ? "Sim" : "Não")}");

@@ -5,18 +5,24 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Globalization;
 
-namespace GerenciamentoFarmacia
+namespace PharmacyManagement
 {
     public class GenericMedication : Medication
     {
-        public string ActiveIngredient { get; set; }
-        public string Dosage { get; set; }
-        public int QuantityOfPills { get; set; }
-        public decimal FactoryPrice { get; set; }
+        public string ActiveIngredient { get; private set; }
+        public string Dosage { get; private set; }
+        public int QuantityOfPills { get; private set; }
+        public decimal FactoryPrice { get; private set; }
 
         public GenericMedication(string activeIngredient, string dosage, int quantityOfPills, decimal factoryPrice, string name, string barcode, string manufacturer, DateOnly expirationDate, int id, int inventoryCount)
         : base(name, barcode, manufacturer, expirationDate,  id, inventoryCount)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(activeIngredient, nameof(activeIngredient));
+            ArgumentException.ThrowIfNullOrWhiteSpace(dosage, nameof(dosage));
+
+            ArgumentOutOfRangeException.ThrowIfNegative(quantityOfPills, nameof(quantityOfPills));
+            ArgumentOutOfRangeException.ThrowIfNegative(factoryPrice, nameof(factoryPrice));
+
             ActiveIngredient = activeIngredient;
             Dosage = dosage;
             QuantityOfPills = quantityOfPills;
@@ -30,7 +36,7 @@ namespace GerenciamentoFarmacia
             {
                 price += 3.50m;
             }
-            return price;
+            return Math.Round(price, 2);
         }
         public override decimal CalculateManufacturingPrice()
         {
