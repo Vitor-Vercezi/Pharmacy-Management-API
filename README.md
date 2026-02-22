@@ -25,7 +25,7 @@ This project was built to demonstrate proficiency in modern software engineering
 
 ---
 
-3. Clean Code & Defensive Programming
+2. Clean Code & Defensive Programming
 Guard Clauses: Extensive use of `.NET 8` Guard Clauses (e.g., `ArgumentException.ThrowIfNullOrEmpty`) to implement the Fail Fast principle.
 Domain Validation: - Prevents creating medications with expiration dates in the past.
 Prevents "future" dates for manufacturing/compounding.
