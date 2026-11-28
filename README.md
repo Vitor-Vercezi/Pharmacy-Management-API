@@ -38,7 +38,7 @@ This project focuses on Object-Oriented Programming (OOP) principles, strict dat
 1. Make sure you have the **.NET 8 SDK** (or newer compatible .NET SDK) installed.
 2. Clone the repository and run:
    ```bash
-   git clone https://github.com/Vitor-Vercezi/SistemaFarmaciaCSharp.git
-   cd SistemaFarmaciaCSharp/PharmacyManagement
+   git clone https://github.com/Vitor-Vercezi/Pharmacy-Management-API.git
+   cd Pharmacy-Management-API/PharmacyManagement
    dotnet run
    ```
