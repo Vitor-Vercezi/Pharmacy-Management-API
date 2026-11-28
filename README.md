@@ -1,51 +1,44 @@
-Pharmacy Management System
+# Pharmacy Management System
 
-A robust backend simulation for a Pharmacy Management System, built with C# (.NET 8). 
-This project focuses on Object-Oriented Programming (OOP) principles, strict data validation, and clean architecture to simulate real-world pharmaceutical business logic.
+A backend simulation for a Pharmacy Management System, built with **C# (.NET 8)**.
+This project focuses on Object-Oriented Programming (OOP) principles, strict data validation, and clean domain modeling to simulate pharmaceutical business rules.
 
-Key Features
+## ✨ Key Features
 
-Advanced Inventory Management: Tracks stock levels, expiration dates, and manufacturing details.
-Smart Pricing Engine: Automatically calculates sales prices based on medication type:
-  Reference: Factory price + Import costs + Taxes.
-  Generic: Discounts applied based on market rules.
-  Compounded: Labor time + Ingredient costs + Formula complexity.
-Data Integrity: Prevents negative stock, invalid dates, or unauthorized data mutation.
-Barcode Validation: Custom algorithm to validate EAN-13 barcodes efficiently.
+- **Inventory Management:** Tracks stock levels, expiration dates, and manufacturing details.
+- **Smart Pricing Engine:** Calculates sales prices based on medication type:
+  - **Reference:** Factory price + import costs + taxes.
+  - **Generic:** Market discount rules applied over factory price.
+  - **Compounded:** Labor time + ingredient costs + formula complexity.
+- **Data Integrity:** Prevents negative stock, invalid dates, or unauthorized external mutation.
+- **Barcode Validation:** Custom EAN-13 checksum validation algorithm.
 
-Technical Highlights
-This project was built to demonstrate proficiency in modern software engineering practices:
+## 🛠️ Technical Highlights
 
----
+### 1. Object-Oriented Design (OOP)
+- **Inheritance & Abstraction:** Base `Medication` abstract class defines the contract, while `ReferenceMedication`, `GenericMedication`, and `CompoundedMedication` implement specific pricing and display rules.
+- **Polymorphism:** `CalculateSalePrice()` and `ShowDetails()` adapt behavior per medication subtype.
+- **Encapsulation:** Properties use `private set`, with state transitions controlled through `SellFromInventory()` and `Restock()`.
 
-1. Object-Oriented Design (OOP)
-  Inheritance & Abstraction: A base `Medication` abstract class defines the contract, while child classes (`ReferenceMedication`, `GenericMedication`, `CompoundedMedication`) implement specific behaviors.
-  Polymorphism: The `CalculateSalePrice()` and `ShowDetails()` methods behave differently depending on the object type.
-  Encapsulation: Properties use `private set` to ensure immutability from external agents. State changes occur only through controlled methods like `SellFromInventory()` and `Restock()`.
+### 2. Clean Code & Defensive Programming
+- **Guard Clauses:** Uses .NET Guard Clauses (e.g., `ArgumentException.ThrowIfNullOrEmpty`) to fail fast.
+- **Domain Validation:** Blocks past expiration dates, future manufacturing dates, and invalid EAN-13 barcodes.
+- **Strong Typing:** Uses `decimal` for currency and `DateOnly` for dates.
 
----
+## 🎮 Simulation Scenarios
 
-2. Clean Code & Defensive Programming
-Guard Clauses: Extensive use of `.NET 8` Guard Clauses (e.g., `ArgumentException.ThrowIfNullOrEmpty`) to implement the Fail Fast principle.
-Domain Validation: - Prevents creating medications with expiration dates in the past.
-Prevents "future" dates for manufacturing/compounding.
-Validates EAN-13 checksum logic.
-Strong Typing: Usage of `decimal` for currency and `DateOnly` for dates (avoiding the `DateTime` midnight problem).
+`Program.cs` executes an end-to-end demonstration:
+1. **Creation:** Instantiating valid medication objects with domain checks.
+2. **Reporting:** Polymorphic display of inventory details.
+3. **Transactions:** Valid sales and restocking operations.
+4. **Error Handling:** Handling insufficient stock and invalid EAN-13 barcodes gracefully.
 
----
+## 🚀 How to Run
 
-Simulation Scenarios
-
-The `Program.cs` executes a storytelling script that demonstrates:
-1. Creation: Instantiating complex objects with strict validation.
-2. Reporting: Polymorphic display of inventory details.
-3. Transactions: Successful sales and restocking operations.
-4. Error Handling: Graceful handling of business errors (e.g., selling more than available stock) and technical errors (e.g., invalid barcodes).
-
----
-
-How to Run
-
-1. Clone the repository:
+1. Make sure you have the **.NET 8 SDK** (or newer compatible .NET SDK) installed.
+2. Clone the repository and run:
    ```bash
-   git clone https://github.com/HayziVV/SistemaFarmaciaCSharp
+   git clone https://github.com/Vitor-Vercezi/SistemaFarmaciaCSharp.git
+   cd SistemaFarmaciaCSharp/PharmacyManagement
+   dotnet run
+   ```
